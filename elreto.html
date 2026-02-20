@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu del reto</title>
+</head>
+<body>
+    <h1> Menu de la super Calculadora 2807</h1>
+    <h0> Tarea de Lesly Vaca >:) </h0>
+    <br>
+    <br><button onclick="verAreaTriangulo()">Calcular area del triangulo</button><br><br>
+    <br><button onclick="verVolumenEsfera()">Calcular volumen de la esfera</button><br><br>
+    <br><button onclick="verConvertirPesosADolares()">Convertir pesos a dolares</button><br>
+
+    <div id="contenido"></div>
+
+<script>
+
+function verAreaTriangulo() {
+
+    let base = prompt("Ingresa la base:");
+    let altura = prompt("Ingresa la altura:");
+
+    if (base == "" || altura == "" || base == null || altura == null) {
+        alert("Por favor completa todos los campos");
+        return;
+    }
+
+    base = Number(base);
+    altura = Number(altura);
+
+    let area = (base * altura) / 2;
+
+    alert("Este es el area de tu triangulo " + area + " !!!");
+}
+
+
+function verVolumenEsfera() {
+
+    let radio = prompt("Pon tu radio aqui en fa:");
+
+    if (radio == "" || radio == null) {
+        alert("Como por que se te olvido agregar el radio eh?");
+        return;
+    }
+
+    radio = Number(radio);
+
+    let volumen = (4/3) * Math.PI * (radio ** 3);
+
+    alert("El volumen de tu esfera es: " + volumen + " !!!");
+}
+
+
+function verConvertirPesosADolares() {
+
+    let pesos = prompt("Pesos:");
+    let cambio = prompt("Tipo de cambio actual:");
+
+    if (pesos == "" || cambio == "" || pesos == null || cambio == null) {
+        alert("Por favor completa los campos");
+        return;
+    }
+
+    pesos = Number(pesos);
+    cambio = Number(cambio);
+
+    let dolares = pesos / cambio;
+
+    alert("La cantidad en dólares es: " + dolares);
+}
+
+</script>
+
+</body>
+</html>

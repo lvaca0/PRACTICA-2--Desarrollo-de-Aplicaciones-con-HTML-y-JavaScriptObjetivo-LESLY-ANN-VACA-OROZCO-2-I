@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAREA DEL TRIANGULO</title>
+</head>
+<body>
+    <script>
+        // las variables a pedir
+        let base = prompt("Ingresa la base:");
+        let altura = prompt("Ingresa la altura:");
+        
+        // para que no queden los espacios vacios
+        if (base == "" || altura == "" || base === null || altura === null) {            
+            alert("Por favor completa todos los campos");
+
+        } else {
+
+        base = Number(base);
+        altura = Number(altura);
+
+        let area = (base * altura) / 2;
+            alert("Este es el area de tu triangulo " + area + " !!!");
+        };
+    </script>
+</body>
+</html>

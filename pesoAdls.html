@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesos a dolares</title>
+</head>
+<body>
+        <h1>Calculadora de peso a dls</h1>
+        <h3>Tarea de Lesly Vaca :></h3>
+    <form>
+        Pesos:
+        <input type="text" id="pesos"><br><br>
+
+        Tipo de cambio actual:
+        <input type="text" id="cambio"><br><br>
+
+        <div id="resultado"></div>
+
+        <button type="button" onclick="convertir()">Muestra la conversion</button>
+    </form>
+
+        <script>
+        function convertir() {
+
+            let pesos = document.getElementById("pesos").value;
+            let cambio = document.getElementById("cambio").value;
+
+            if (pesos == "" || cambio == "") {
+                alert("Por favor completa los campos");
+                return;
+            }
+
+            pesos = Number(pesos);
+            cambio = Number(cambio);
+
+            let dolares = pesos / cambio;
+
+            document.getElementById("resultado").innerHTML =
+                "La cantidad en dólares es: " + dolares;
+        }
+    </script>
+</body>
+</html>

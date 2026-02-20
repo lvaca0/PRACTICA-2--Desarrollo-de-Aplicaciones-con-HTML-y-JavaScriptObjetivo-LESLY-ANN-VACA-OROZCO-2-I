@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Calculadora para el volumen de la esfera</h1>
+    <h3>Tarea de Lesly Vaca</h3>
+
+    <form id="formEsfera">
+        Pon tu radio aquí en fa:
+        <input type="text" id="radio"><br><br>
+
+        <div id="resultado"></div>
+
+        <button type="button" onclick="volumendeEsfera()">Mostrar resultado</button>
+    </form>
+    <script>
+        //La funcion para el resulrado
+        function volumendeEsfera() {
+            let radio = document.getElementById("radio").value;
+            if (radio == "" ) {
+                alert("Como por que se te olvido agregar el radio eh?");
+                return;
+            }
+            radio = Number(radio);
+            let volumen = (4/3) * Math.PI * (radio ** 3);
+            document.getElementById("resultado").innerHTML = "El volumen de tu esfera es: " + volumen;
+        }
+    </script>
+    
+</body>
+</html>
