@@ -2,72 +2,146 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Menu del reto</title>
+    <title>Super Calculadora 2807</title>
 </head>
 <body>
-    <h1> Menu de la super Calculadora 2807</h1>
-    <h0> Tarea de Lesly Vaca >:) </h0>
-    <br>
-    <br><button onclick="verAreaTriangulo()">Calcular area del triangulo</button><br><br>
-    <br><button onclick="verVolumenEsfera()">Calcular volumen de la esfera</button><br><br>
-    <br><button onclick="verConvertirPesosADolares()">Convertir pesos a dolares</button><br>
 
-    <div id="contenido"></div>
+<h1>Menu de la Super Calculadora 2807</h1>
+<h3>Tarea de Lesly Vaca >:)</h3>
+
+Selecciona una opción:
+<select onchange="mostrarFormulario(this.value)">
+    <option value="">-- Elige una opción --</option>
+    <option value="triangulo">Área del triángulo</option>
+    <option value="esfera">Volumen de la esfera</option>
+    <option value="divisa">Conversión de divisas</option>
+</select>
+
+<br><br>
+
+<div id="contenido"></div>
 
 <script>
 
-function verAreaTriangulo() {
+// Mostrar formulario según opción
+function mostrarFormulario(opcion) {
 
-    let base = prompt("Ingresa la base:");
-    let altura = prompt("Ingresa la altura:");
+    let contenido = document.getElementById("contenido");
+    contenido.innerHTML = "";
+    
+    if (opcion == "triangulo") {
+        contenido.innerHTML = `
+            Base: <input type="number" id="base"><br><br>
+            Altura: <input type="number" id="altura"><br><br>
+            <button onclick="calcularTriangulo()">Calcular</button>
+            <button onclick="limpiar()">Limpiar</button>
+            <div id="resultado"></div>
+        `;
+    }
 
-    if (base == "" || altura == "" || base == null || altura == null) {
-        alert("Por favor completa todos los campos");
+    if (opcion == "esfera") {
+        contenido.innerHTML = `
+            Radio: <input type="number" id="radio"><br><br>
+            <button onclick="calcularEsfera()">Calcular</button>
+            <button onclick="limpiar()">Limpiar</button>
+            <div id="resultado"></div>
+        `;
+    }
+
+    if (opcion == "divisa") {
+        contenido.innerHTML = `
+            Pesos: <input type="number" id="pesos"><br><br>
+            Tipo de cambio: <input type="number" id="cambio"><br><br>
+            <button onclick="convertir()">Calcular</button>
+            <button onclick="limpiar()">Limpiar</button>
+            <div id="resultado"></div>
+        `;
+    }
+}
+
+// Área del triángulo
+function calcularTriangulo() {
+
+    let base = document.getElementById("base").value;
+    let altura = document.getElementById("altura").value;
+
+    if (base == "" || altura == "") {
+        document.getElementById("resultado").innerHTML = "Por favor completa todos los campos";
         return;
     }
 
     base = Number(base);
     altura = Number(altura);
 
+    if (base <= 0 || altura <= 0) {
+        document.getElementById("resultado").innerHTML = "No se permiten números negativos o cero";
+        return;
+    }
+
     let area = (base * altura) / 2;
 
-    alert("Este es el area de tu triangulo " + area + " !!!");
+    document.getElementById("resultado").innerHTML =
+        "El área de tu triángulo es: " + area.toFixed(2);
 }
 
+// Volumen de la esfera
+function calcularEsfera() {
 
-function verVolumenEsfera() {
+    let radio = document.getElementById("radio").value;
 
-    let radio = prompt("Pon tu radio aqui en fa:");
-
-    if (radio == "" || radio == null) {
-        alert("Como por que se te olvido agregar el radio eh?");
+    if (radio == "") {
+        document.getElementById("resultado").innerHTML = "Como por que se te olvido agregar el radio eh?";
         return;
     }
 
     radio = Number(radio);
 
+    if (radio <= 0) {
+        document.getElementById("resultado").innerHTML = "El radio debe ser mayor que 0";
+        return;
+    }
+
     let volumen = (4/3) * Math.PI * (radio ** 3);
 
-    alert("El volumen de tu esfera es: " + volumen + " !!!");
+    document.getElementById("resultado").innerHTML =
+        "El volumen de tu esfera es: " + volumen.toFixed(2);
 }
 
+// Conversión de divisas
+function convertir() {
 
-function verConvertirPesosADolares() {
+    let pesos = document.getElementById("pesos").value;
+    let cambio = document.getElementById("cambio").value;
 
-    let pesos = prompt("Pesos:");
-    let cambio = prompt("Tipo de cambio actual:");
-
-    if (pesos == "" || cambio == "" || pesos == null || cambio == null) {
-        alert("Por favor completa los campos");
+    if (pesos == "" || cambio == "") {
+        document.getElementById("resultado").innerHTML = "Por favor completa los campos";
         return;
     }
 
     pesos = Number(pesos);
     cambio = Number(cambio);
 
+    if (pesos < 0 || cambio <= 0) {
+        document.getElementById("resultado").innerHTML = "Los valores deben ser mayores que 0";
+        return;
+    }
+
     let dolares = pesos / cambio;
 
-    alert("La cantidad en dólares es: " + dolares);
+    document.getElementById("resultado").innerHTML =
+        "La cantidad en dólares es: " + dolares.toFixed(2);
+}
+
+// el boton para limpiar la info
+function limpiar() {
+
+    let inputs = document.querySelectorAll("#contenido input");
+
+    inputs.forEach(function(input) {
+        input.value = "";
+    });
+
+    document.getElementById("resultado").innerHTML = "";
 }
 
 </script>
